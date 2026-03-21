@@ -1,1 +1,30 @@
-Hello
+- Typically quantum chemistry problems is expressed in energies of the system. The operator which describes these energies is the Hamiltonian. But first, we need to quantise it; that is, express it in the language of quantum chemistry, formally called second quantisation. 
+
+-  If the Hamiltonian describes Fermion interactions (e.g., energy of electrons in spin orbitals), we refer to this as fermionic Hamiltonian.
+
+- Fermionic Hamiltonians are expressed in creation/annhilation operators. So our job is to make it easier for a QC to understand the Hamiltonian. We use tools to map a Fermionic Hamiltonian with creation/annhilation operators, into a Qubit Hamiltonian with quantum gates. i.e. Translating between quantum chemistry and quantum computing langauge.  
+
+- Fermions: we can either have 1 fermion in the state, or none. 
+- For qubits, spin can either be up or down. 
+- And so, occupation can be related to spin up/down.
+- This holds for simple chain lattices with only one fermion in total. This is because fermions need to obey a special rule called Pauli-exclusion principle. So, this raises problems in mapping operators appearing in the Hamiltonian when we have lattices of more fermions. 
+
+- Fortunately, Pascual Jordan and Eugene Wigner showed that fermionic operators for the whole chain can be represented exactly in terms of qubit operators. This is the most straightforward mapping of a QC. For example, one can use it to map an occupation of an orbital to the spin of one qubit. Practically, this mapping for a Hamiltonian results in a weighted sum of Pauli operators. This mapping means that say, 14 fermionic operators will map the problem onto 14 qubits. 
+
+- Say we are mapping orbitals to qubits. We can apply Active space reduction. This approximates the most important terms of the Hamiltonian. We then say that the occupied orbitals of lower energy do not interact with the highest occupied ones, and treat it completely classically. In this case we do a classical pre-processing step before the qubit mapping, like the Jordan-Wigner transformation
+
+- This step calculates an effective Hamiltonian, and allows us to use less qubits as a result. Then, e.g., the 14 qubit example reduces to just 6. 
+
+- We can go further with this reduction, with different mappings, that are a little more elaborate than J-W mapping. 
+e.g., Parity mapping: doesn't map occupation of the orbitals onto qubits, but rather the parity of orbits onto single qubits. This mapping contains certain symmetries, and these symmetries allow us to reduce the number of qubits by 2 (aka two-qubit reduction). Note: the qubits which we can remove depend on the number of particles in our system, which becomes relevant when implementing the mapping. 
+
+- With our example, we reduce 14 qubits to just 4. 
+
+- Another mapping: Bravyi-Kitaev mapping  - it is a middle ground between Jordan Wigner and Parity Mapping methods, because it combines occupation number and parity information. For a molecular orbital basis of size n, there are n qubits used. However, the information stored within each qubit now varies, depending on which qubit it is. 
+Qubit i -- even --> stores occupation number of the corresponding orbital number (J-W mapping).
+Qubit index i -- odd --> stores parity of a particular set of occupation numbers. 
+- B-K is most efficient when the number of qubits approaches a power of 2
+
+- B-K mapping combines the advantages of both J-W and parity mappings to yield creation and annhilation operators which act nontrivially on O(logN) qubits. i.e. B-K: O(logN) qubit Hamiltonian
+- This is important for quantum simulations since terms acting on a large number of qubits of a Hamiltonian require longer circuits. 
+- In comparison, J-W produces O(N) qubit Hamiltonian
